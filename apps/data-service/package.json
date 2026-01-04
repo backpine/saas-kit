@@ -2,23 +2,28 @@
   "name": "data-service",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "deploy": "wrangler deploy",
-    "dev": "wrangler dev --x-remote-bindings",
+    "dev": "wrangler dev --remote",
     "start": "wrangler dev",
     "test": "vitest",
-    "cf-typegen": "wrangler types --env-interface BaseEnv"
+    "cf-typegen": "wrangler types --env-interface BaseEnv",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0"
   },
   "devDependencies": {
-    "@cloudflare/vitest-pool-workers": "^0.8.19",
-    "@types/node": "^22.15.19",
-    "typescript": "^5.5.2",
-    "vitest": "~3.2.0",
-    "wrangler": "^4.24.3"
+    "@cloudflare/vitest-pool-workers": "catalog:dev",
+    "@types/node": "catalog:build",
+    "@workspace/eslint-config": "workspace:*",
+    "eslint": "catalog:dev",
+    "typescript": "catalog:build",
+    "vitest": "catalog:dev",
+    "wrangler": "catalog:build"
   },
   "dependencies": {
     "@repo/data-ops": "workspace:*",
-    "hono": "^4.8.3",
-    "zod": "^3.25.67"
+    "hono": "catalog:frontend",
+    "zod": "catalog:frontend"
   }
 }

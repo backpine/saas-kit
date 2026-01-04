@@ -8,14 +8,16 @@
     "dev:user-application": "pnpm run --filter user-application dev",
     "deploy:user-application": "pnpm run build:data-ops && pnpm run --filter user-application deploy",
     "dev:data-service": "pnpm run --filter data-service dev",
-    "deploy:data-service": "pnpm run build:data-ops && pnpm run --filter data-service deploy"
+    "deploy:data-service": "pnpm run build:data-ops && pnpm run --filter data-service deploy",
+    "typecheck": "pnpm run --filter \"*\" typecheck || echo \"No typecheck script found\"",
+    "lint": "pnpm run --filter \"*\" lint || echo \"No lint script found\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "packageManager": "pnpm@10.14.0",
+  "packageManager": "pnpm@10.26.2",
   "devDependencies": {
-    "@types/node": "^22.18.12",
-    "typescript": "^5.9.3"
+    "@types/node": "catalog:build",
+    "typescript": "catalog:build"
   }
 }

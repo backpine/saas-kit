@@ -68,6 +68,7 @@ web_modules/
 # dotenv environment variable files
 .env
 .env.*
+.dev.vars
 !.env.example
 
 # parcel-bundler cache (https://parceljs.org/)
@@ -137,3 +138,6 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+/packages/ui-example
+.wrangler

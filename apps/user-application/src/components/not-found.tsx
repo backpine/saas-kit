@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Home, Search, FileQuestion } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { IconArrowLeft, IconFileUnknown, IconHome, IconSearch } from "@tabler/icons-react";
+import { Button } from "@workspace/ui/components/button";
+import { Card, CardContent } from "@workspace/ui/components/card";
 
 export function NotFound({ children }: { children?: any }) {
   return (
@@ -11,7 +11,7 @@ export function NotFound({ children }: { children?: any }) {
           <div className="flex flex-col items-center text-center space-y-6">
             {/* Icon */}
             <div className="flex h-20 w-20 items-center justify-center rounded-full bg-muted">
-              <FileQuestion className="h-10 w-10 text-muted-foreground" />
+              <IconFileUnknown className="h-10 w-10 text-muted-foreground" />
             </div>
 
             {/* Heading */}
@@ -22,7 +22,7 @@ export function NotFound({ children }: { children?: any }) {
               <div className="text-muted-foreground">
                 {children || (
                   <p>
-                    The page you're looking for doesn't exist or has been moved.
+                    The page you&apos;re looking for doesn&apos;t exist or has been moved.
                   </p>
                 )}
               </div>
@@ -30,26 +30,29 @@ export function NotFound({ children }: { children?: any }) {
 
             {/* Actions */}
             <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-              <Button 
-                variant="default" 
+              <Button
+                variant="default"
                 onClick={() => window.history.back()}
                 className="flex items-center gap-2"
               >
-                <ArrowLeft className="h-4 w-4" />
+                <IconArrowLeft className="h-4 w-4" />
                 Go Back
               </Button>
-              <Button variant="outline" asChild>
-                <Link to="/" className="flex items-center gap-2">
-                  <Home className="h-4 w-4" />
-                  Home
-                </Link>
-              </Button>
+              <Button
+                variant="outline"
+                render={
+                  <Link to="/" className="flex items-center gap-2">
+                    <IconHome className="h-4 w-4" />
+                    Home
+                  </Link>
+                }
+              />
             </div>
 
             {/* Help text */}
             <div className="pt-4 border-t w-full">
               <div className="flex items-center gap-2 text-sm text-muted-foreground justify-center">
-                <Search className="h-4 w-4" />
+                <IconSearch className="h-4 w-4" />
                 <span>
                   Try checking the URL or use the search functionality
                 </span>
