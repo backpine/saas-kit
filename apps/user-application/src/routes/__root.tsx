@@ -52,7 +52,7 @@ export const Route = createRootRouteWithContext<{
         sizes: "16x16",
         href: "/favicon-16x16.png",
       },
-      { rel: "manifest", href: "/site.webmanifest", color: "#fffff" },
+      { rel: "manifest", href: "/manifest.json", color: "#fffff" },
       { rel: "icon", href: "/favicon.ico" },
     ],
   }),
